@@ -14,6 +14,11 @@
 [functions.get-guide]
   included_files = ["netlify/private/guide.json"]
 
+# The read-only API is an ES module; unlike the CommonJS functions it does not get a copy of the external
+# @netlify/blobs module (installed in netlify/functions), so include that folder explicitly.
+[functions.readonly-api]
+  included_files = ["netlify/functions/node_modules/**"]
+
 [[headers]]
   for = "/*"
   [headers.values]
